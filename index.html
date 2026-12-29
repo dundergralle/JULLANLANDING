@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jullan Bullan</title>
+<meta name="description" content="Jullan Bullans länkar.">
+
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Jullan Bullan">
+<meta property="og:description" content="Jullan Bullans länkar.">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="#6d0a1b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<link rel="preload" as="image" href="/profile.jpg" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="/heading.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/body.woff2" crossorigin>
+
+<style>
+@font-face { font-family:'Caprasimo'; font-weight:400; font-display:swap; src:url('/heading.woff2') format('woff2'); }
+@font-face { font-family:'Nunito'; font-weight:200 1000; font-display:swap; src:url('/body.woff2') format('woff2'); }
+:root {
+  --accent: #b3132b;
+  --accent-2: #ffb37a;
+  --soft: #ffe3cf;
+  --dark: #6d0a1b;
+  --dark-rgb: 109,10,27;
+  --accent-rgb: 179,19,43;
+  --text: #fff3e6;
+  --btn-h: clamp(58px, 7.4vh, 70px);
+  --gap: clamp(0.7rem, 1.6vh, 1rem);
+}
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { height:100%; }
+body {
+  min-height:100vh; min-height:100svh;
+  font-family:'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color:var(--text); background:var(--dark);
+  overflow-x:hidden; -webkit-text-size-adjust:100%; touch-action:manipulation;
+}
+
+/* ---------- BAKGRUND ---------- */
+.bg { position:fixed; inset:0; z-index:0; overflow:hidden; background:radial-gradient(ellipse 95% 50% at 50% 26%, rgba(255,138,76,0.50), transparent 72%), linear-gradient(180deg, #a3142a 0%, #8c1024 50%, #5e0817 100%); }
+.bg video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+
+/* ---------- INNEHÅLL ---------- */
+.content {
+  position:relative; z-index:10;
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+  min-height:100vh; min-height:100svh;
+  padding:max(1.5rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(clamp(1.4rem, 3.5vh, 2.4rem), env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+}
+.inner { position:relative; isolation:isolate; width:100%; max-width:460px; display:flex; flex-direction:column; align-items:center; }
+.inner::before {
+  content:''; position:absolute; z-index:-1; left:-12%; right:-12%; top:-4%; bottom:30%;
+  background:radial-gradient(ellipse 60% 55% at 50% 55%, rgba(var(--dark-rgb),0.72) 0%, rgba(var(--dark-rgb),0.4) 55%, rgba(var(--dark-rgb),0) 80%);
+  pointer-events:none;
+}
+
+.av-wrap { position:relative; width:clamp(92px, 12.5vh, 118px); height:clamp(92px, 12.5vh, 118px); margin-bottom:clamp(0.7rem, 1.6vh, 1rem); }
+.av-ring {
+  position:absolute; inset:-4px; border-radius:50%;
+  background:conic-gradient(from 0deg, var(--accent), var(--soft), #ffffff, var(--accent-2), var(--accent));
+  box-shadow:0 0 22px rgba(var(--accent-rgb),0.65), 0 0 46px rgba(var(--accent-rgb),0.3);
+  animation:spin 9s linear infinite;
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+.av-gap { position:absolute; inset:0; border-radius:50%; background:var(--dark); }
+.avatar { position:absolute; inset:4px; width:calc(100% - 8px); height:calc(100% - 8px); border-radius:50%; object-fit:cover; display:block; background:var(--dark); }
+
+h1 {
+  font-family:'Caprasimo', Georgia, serif; font-style:normal; font-weight:400;
+  font-size:clamp(2.5rem, 6vh, 3.3rem); line-height:1.05; letter-spacing:0.01em; text-align:center;
+  color:#fff; text-shadow:0 2px 18px rgba(var(--accent-rgb),0.55), 0 0 2px rgba(0,0,0,0.3);
+  margin-bottom:clamp(0.45rem, 1vh, 0.7rem);
+}
+h1 .spark { font-style:normal; font-size:0.45em; vertical-align:0.9em; margin-left:0.15em; color:var(--soft); }
+
+.loc {
+  display:inline-flex; align-items:center; gap:8px; padding:6px 14px; margin-bottom:clamp(0.7rem, 1.6vh, 1rem);
+  border-radius:999px; font-size:0.72rem; font-weight:600; letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--text); background:rgba(var(--dark-rgb),0.5); border:1px solid rgba(255,255,255,0.18);
+}
+.loc-dot { width:7px; height:7px; border-radius:50%; background:#3ee07a; animation:ping 2s infinite; }
+@keyframes ping { 0% { box-shadow:0 0 0 0 rgba(62,224,122,0.6); } 70% { box-shadow:0 0 0 7px rgba(62,224,122,0); } 100% { box-shadow:0 0 0 0 rgba(62,224,122,0); } }
+
+.bio-wrap { max-width:330px; margin-bottom:clamp(0.9rem, 2.2vh, 1.4rem); text-align:center; }
+.bio {
+  font-size:clamp(0.86rem, 1.8vh, 0.92rem); font-weight:400; line-height:1.5; color:var(--text); opacity:.88;
+  text-shadow:0 1px 3px rgba(0,0,0,0.55), 0 1px 12px rgba(0,0,0,0.45);
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
+}
+.bio-wrap.open .bio { -webkit-line-clamp:unset; display:block; }
+.bio-more {
+  margin-top:.1rem; padding:.45rem 1.2rem; min-height:36px; border:0; background:none; cursor:pointer;
+  font-family:inherit; font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--soft); text-shadow:0 1px 6px rgba(0,0,0,0.5);
+}
+.bio-wrap.open .bio-more { display:none; }
+
+/* ---------- KNAPPAR ---------- */
+.btns { display:flex; flex-direction:column; gap:var(--gap); width:100%; }
+.btn {
+  position:relative; overflow:hidden; isolation:isolate;
+  display:flex; align-items:center; justify-content:center;
+  width:100%; min-height:var(--btn-h); padding:0 1.4rem; border-radius:20px;
+  font-family:inherit; font-size:clamp(0.85rem, 1.9vh, 0.98rem); font-weight:700;
+  letter-spacing:0.2em; text-transform:uppercase; text-align:center; text-decoration:none; color:#fff;
+  background:#8a0f24;
+  border:1px solid rgba(255,255,255,0.3);
+  box-shadow:0 8px 24px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.22);
+  user-select:none; -webkit-user-select:none; cursor:pointer;
+  transition:transform .15s ease, filter .25s ease;
+}
+.btn:active { transform:scale(0.97); }
+@media (hover:hover) { .btn:hover { filter:brightness(1.12); } }
+
+.btn-primary {
+  min-height:calc(var(--btn-h) * 1.18); font-size:clamp(1.05rem, 2.4vh, 1.25rem); letter-spacing:0.24em;
+  background:#fff1e0; color:#a00f26;
+  border:1px solid rgba(255,255,255,0.85); text-shadow:0 1px 6px rgba(0,0,0,0.25);
+  box-shadow:0 10px 30px rgba(var(--accent-rgb),0.55), 0 0 0 4px rgba(var(--accent-rgb),0.18), inset 0 1px 0 rgba(255,255,255,0.6);
+  animation:shake 3s ease-in-out infinite;
+}
+@keyframes shake {
+  0%, 80%, 100% { transform:translateX(0) rotate(0); }
+  83% { transform:translateX(-3px) rotate(-1.2deg); } 86% { transform:translateX(3px) rotate(1.2deg); }
+  89% { transform:translateX(-2px) rotate(-0.8deg); } 92% { transform:translateX(2px) rotate(0.6deg); }
+  95% { transform:translateX(0) rotate(0); }
+}
+
+.footer { margin-top:clamp(1rem, 2.4vh, 1.6rem); font-size:0.66rem; font-weight:600; letter-spacing:0.28em; text-transform:uppercase; color:var(--soft); opacity:.6; text-align:center; }
+
+/* ---------- KÖRSBÄR ---------- */
+#fx { position:fixed; inset:0; z-index:1; width:100%; height:100%; pointer-events:none; }
+.inner::before, h1 .spark { display:none; }
+.content { justify-content:center; }
+.av-wrap { width:clamp(156px, 26vh, 224px); height:clamp(156px, 26vh, 224px); margin-bottom:1.3rem; border-radius:50%; box-shadow:0 14px 36px rgba(60,4,14,0.5); }
+.av-ring { inset:-4px; background:conic-gradient(#fff1e0, #ffb37a, #e8304a, #ffb37a, #fff1e0); box-shadow:none; animation-duration:18s; }
+h1 { color:#fff1e0; letter-spacing:0; text-shadow:0 3px 0 #5e0817, 0 8px 22px rgba(60,4,14,0.55); margin-bottom:1.8rem; }
+.btn { border-radius:999px; font-weight:800; font-size:1.05rem; letter-spacing:.01em; text-transform:none; color:#fff1e0; border:2px solid #ffb37a; box-shadow:0 8px 20px rgba(60,4,14,0.35); }
+.btn-primary { font-size:1.28rem; color:#a00f26; border-color:#fff1e0; text-shadow:none; box-shadow:0 10px 28px rgba(60,4,14,0.45); animation-duration:5s; }
+.btn:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; } }
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main class="content">
+  <div class="inner">
+    <div class="av-wrap">
+      <div class="av-ring"></div>
+      <div class="av-gap"></div>
+      <img class="avatar" src="/profile.jpg" alt="Jullan Bullan" width="720" height="720" fetchpriority="high">
+    </div>
+
+    <h1>Jullan Bullan<span class="spark" aria-hidden="true"></span></h1>
+
+    <nav class="btns" aria-label="Länkar">
+      <a class="btn btn-primary" href="/chatta" target="_blank" rel="noopener">Chatta med mig</a>
+      <a class="btn" href="/reserv" target="_blank" rel="noopener">Om du inte kan skriva</a>
+      <a class="btn" href="/instagram" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+
+  </div>
+</main>
+
+<script>
+// ===== Bio: visa "mer" bara om texten inte får plats =====
+(function () {
+  var w = document.getElementById('bio-wrap'); if (!w) return;
+  var p = w.querySelector('.bio'), b = w.querySelector('.bio-more');
+  function check() { b.style.display = (p.scrollHeight > p.clientHeight + 2) ? '' : 'none'; }
+  check(); addEventListener('resize', check);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(check);
+})();
+// ===== 🍒 flyger runt: emojin ritas en gång och återanvänds, 30 bilder/s, pausar när sidan inte syns =====
+(function () {
+  var c = document.getElementById('fx'), ctx = c.getContext('2d');
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var inApp = /Instagram|FBAN|FBAV|FB_IAB|musical_ly|TikTok|Bytedance|Snapchat/i.test(navigator.userAgent || '');
+  var lite = inApp || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3;
+  var dpr = Math.min(window.devicePixelRatio || 1, lite ? 1.5 : 2), W, H, list = [], N = lite ? 42 : 60;
+  var S = 56, sp = document.createElement('canvas'); sp.width = sp.height = Math.ceil(S * dpr);
+  var g = sp.getContext('2d'); g.scale(dpr, dpr); g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '44px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; g.fillText('🍒', S / 2, S / 2 + 2);
+  function resize() {
+    var w = innerWidth, h = innerHeight;
+    if (W) list.forEach(function (o) { o.x *= w / W; o.y *= h / H; });
+    W = w; H = h; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  // Jämnt utspridda från start, i ett rutnät med slump
+  var cols = Math.max(3, Math.round(Math.sqrt(N * W / H))), rows = Math.ceil(N / cols);
+  for (var i = 0; i < N; i++) {
+    var d = Math.random(), a = Math.random() * 6.28, v = 0.6 + d * 1.1;
+    list.push({ x: (i % cols + Math.random()) * W / cols, y: (Math.floor(i / cols) + Math.random()) * H / rows,
+      s: 22 + d * 30, a: 0.6 + d * 0.4, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+      r: (Math.random() - 0.5) * 1.6, spin: (Math.random() - 0.5) * 0.05, w: Math.random() * 6.28 });
+  }
+  list.sort(function (p, q) { return p.s - q.s; });
+  function paint(dt) {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < list.length; i++) {
+      var o = list[i], m = o.s;
+      o.w += 0.04 * dt; o.r += o.spin * dt;
+      o.x += (o.vx + Math.sin(o.w) * 0.5) * dt; o.y += (o.vy + Math.cos(o.w * 0.8) * 0.5) * dt;
+      if (o.x > W + m) o.x = -m; else if (o.x < -m) o.x = W + m;
+      if (o.y > H + m) o.y = -m; else if (o.y < -m) o.y = H + m;
+      ctx.globalAlpha = o.a; ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(o.r);
+      ctx.drawImage(sp, -m / 2, -m / 2, m, m); ctx.restore();
+    }
+  }
+  var last = 0, running = true;
+  function loop(now) {
+    if (!running) return;
+    requestAnimationFrame(loop);
+    if (last && now - last < 32) return;
+    var dt = last ? Math.min((now - last) / 33, 3) : 1; last = now; paint(dt);
+  }
+  addEventListener('resize', function () { resize(); paint(0); });
+  if (still) { paint(0); return; }
+  requestAnimationFrame(loop);
+  document.addEventListener('visibilitychange', function () {
+    var was = running; running = !document.hidden;
+    if (running && !was) { last = 0; requestAnimationFrame(loop); }
+  });
+})();
+
+</script>
+</body>
+</html>
